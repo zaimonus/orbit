@@ -1,14 +1,7 @@
-from dataclasses import dataclass
 from typing import Protocol
 
 from ecs.commands import Commands
 
 
-@dataclass
-class SystemContext:
-    commands: Commands
-    dt: float
-
-
-class System(Protocol):
-    def execute(self, context: SystemContext) -> None: ...
+class System[C](Protocol):
+    def execute(self, dt: float, commands: Commands, context: C) -> None: ...
