@@ -1,10 +1,10 @@
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any
 from uuid import uuid7
 
 from ecs.components import ComponentStoreRegistry
 from ecs.entities import EntityId
+from ecs.query import Query
 
 
 @dataclass
@@ -37,9 +37,7 @@ class World:
     def remove(self, entity: EntityId, _type: type[Any]) -> None:
         self.components.get(_type).remove(entity)
 
-    def query(
-        self, *types: type[object]
-    ) -> Iterator[tuple[EntityId, *tuple[Any, ...]]]:
+    def query[*Ts](self, *types: type[Any]) -> Query[*Ts]:
         stores = [self.components.get(component_type) for component_type in types]
 
         primary_store = min(stores, key=lambda store: len(store._components))
