@@ -4,9 +4,9 @@ from dataclasses import dataclass, field
 from typing import Any
 from uuid import uuid7
 
-from ecs.components import ComponentStoreRegistry
-from ecs.entities import EntityId
-from ecs.query import Query
+from orbit.components import ComponentStoreRegistry
+from orbit.entities import EntityId
+from orbit.query import Query
 
 
 @dataclass

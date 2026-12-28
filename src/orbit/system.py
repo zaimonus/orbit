@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from ecs.commands import Commands
+from orbit.commands import Commands
 
 
 class System[C](Protocol):

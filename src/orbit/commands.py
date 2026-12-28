@@ -4,8 +4,8 @@ from dataclasses import dataclass, field
 from functools import singledispatchmethod
 from typing import Any
 
-from ecs.entities import EntityId
-from ecs.world import World
+from orbit.entities import EntityId
+from orbit.world import World
 
 
 @dataclass(frozen=True, slots=True)

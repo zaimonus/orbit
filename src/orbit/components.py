@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
-from ecs.entities import EntityId
+from orbit.entities import EntityId
 
 
 @dataclass(frozen=True, slots=True)
