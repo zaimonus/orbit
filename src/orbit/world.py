@@ -6,7 +6,7 @@ from uuid import uuid7
 
 from orbit.components import ComponentStoreRegistry
 from orbit.entities import EntityId
-from orbit.query import Query
+from orbit.query import Query, View
 
 
 @dataclass
@@ -89,32 +89,14 @@ class World:
         """
         self.components.get(_type).remove(entity)
 
-    def query[*Ts](self, *types: type[Any]) -> Query[*Ts]:
-        """Iterate over entities having all given component types.
+    def query[V: View](self, view_type: type[V]) -> Query[V]:
+        """Create a query for entities matching a view.
 
         Args:
-            *types: Component types to match.
+            view_type: Dataclass view declaring the required component fields.
 
-        Yields:
-            Tuples of entity id and matching components.
+        Returns:
+            Query yielding views of matching entities.
 
         """
-        stores = [self.components.get(component_type) for component_type in types]
-
-        primary_store = min(stores, key=lambda store: len(store._components))
-
-        for entity in primary_store._components:
-            components: list[Any] = []
-            matches = True
-
-            for store in stores:
-                component: Any = store.get(entity)
-
-                if component is None:
-                    matches = False
-                    break
-
-                components.append(component)
-
-            if matches:
-                yield (entity, *components)
+        return Query(self, view_type)
