@@ -35,3 +35,8 @@ coverage:
 # Run all pre-commit hooks on all files
 pre-commit:
     uv run pre-commit run --all-files
+
+# Remove caches and build artifacts
+clean:
+    rm -rf .pytest_cache .ruff_cache .coverage dist
+    find . -type d -name __pycache__ -prune -exec rm -rf {} +
